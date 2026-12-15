@@ -21,4 +21,11 @@
 			],
 		}],
 	},
+
+	"overrides": [
+		{
+			"files": "README.md/*",
+			"extends": "@ljharb/eslint-config/node/latest",
+		},
+	],
 }
