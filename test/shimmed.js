@@ -1,5 +1,6 @@
 'use strict';
 
+// @ts-expect-error es5-shim has no types
 require('es5-shim');
 require('es6-shim');
 require('../auto');
@@ -12,6 +13,8 @@ var isEnumerable = Object.prototype.propertyIsEnumerable;
 var functionsHaveNames = require('functions-have-names')();
 
 var runTests = require('./tests');
+
+/** @import { ReplaceAll } from './tests' */
 
 test('shimmed', function (t) {
 	t.equal(String.prototype.replaceAll.length, 2, 'String#replaceAll has a length of 2');
@@ -26,7 +29,8 @@ test('shimmed', function (t) {
 	});
 
 	runTests(
-		callBind(String.prototype.replaceAll),
+		// eslint-disable-next-line no-extra-parens
+		/** @type {ReplaceAll} */ (callBind(String.prototype.replaceAll)),
 		t
 	);
 

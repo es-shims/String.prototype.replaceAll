@@ -1,5 +1,7 @@
 'use strict';
 
+/** @import replaceAll from '.' */
+
 var callBind = require('call-bind');
 var define = require('define-properties');
 
@@ -15,4 +17,5 @@ define(boundReplaceAll, {
 	shim: shim
 });
 
-module.exports = boundReplaceAll;
+// eslint-disable-next-line no-extra-parens
+module.exports = /** @type {typeof replaceAll} */ (boundReplaceAll);

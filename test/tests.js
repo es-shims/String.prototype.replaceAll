@@ -1,5 +1,11 @@
 'use strict';
 
+/** @import { Test } from 'tape' */
+/** @import replaceAll from '../' */
+
+/** @typedef {(...args: Parameters<typeof replaceAll>) => ReturnType<typeof replaceAll>} ReplaceAll */
+
+/** @type {(replaceAll: ReplaceAll, t: Test) => void} */
 module.exports = function (replaceAll, t) {
 	// t.equal(replaceAll('abcabc', /a/, 'z'), 'abcabc'.replace(/a/, 'z'), 'replaceAll with a non-global regex matches replace with the same args');
 	t['throws'](
