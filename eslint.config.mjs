@@ -16,10 +16,12 @@ export default [
 				'error', {
 					capIsNewExceptions: [
 						'Call',
+						'Get',
 						'GetIntrinsic',
 						'GetMethod',
 						'GetSubstitution',
 						'IsCallable',
+						'IsRegExp',
 						'RequireObjectCoercible',
 						'StringIndexOf',
 						'ToString',

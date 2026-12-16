@@ -3,9 +3,11 @@
 /** @import replaceAll from './implementation' */
 
 var Call = require('es-abstract/2025/Call');
+var Get = require('es-abstract/2025/Get');
 var GetMethod = require('es-abstract/2025/GetMethod');
 var GetSubstitution = require('es-abstract/2025/GetSubstitution');
 var IsCallable = require('es-abstract/2025/IsCallable');
+var IsRegExp = require('es-abstract/2025/IsRegExp');
 var RequireObjectCoercible = require('es-object-atoms/RequireObjectCoercible');
 var ToString = require('es-abstract/2025/ToString');
 // @types/es-abstract mistypes the 2025 StringIndexOf as returning only a number
@@ -15,8 +17,9 @@ var StringIndexOf = require('es-abstract/2025/StringIndexOf');
 var GetIntrinsic = require('get-intrinsic');
 var callBound = require('call-bind/callBound');
 var hasSymbols = require('has-symbols')();
-var isRegex = require('is-regex');
+var flagsGetter = require('regexp.prototype.flags');
 
+var $RegExp = GetIntrinsic('%RegExp%');
 var max = GetIntrinsic('%Math.max%');
 var $TypeError = require('es-errors/type');
 
@@ -24,6 +27,10 @@ var $push = callBound('Array.prototype.push');
 var $slice = callBound('String.prototype.slice');
 var $indexOf = callBound('String.prototype.indexOf');
 var $replace = callBound('String.prototype.replace');
+var $hasOwn = callBound('Object.prototype.hasOwnProperty');
+
+var hasFlagsGetter = 'flags' in $RegExp.prototype;
+var supportsFlags = hasFlagsGetter && (/a/mig).flags === 'gim';
 
 // https://tc39.es/ecma262/#sec-string.prototype.replaceall
 
@@ -32,11 +39,19 @@ var $replace = callBound('String.prototype.replace');
 module.exports = function replaceAll(searchValue, replaceValue) {
 	var O = RequireObjectCoercible(this);
 
-	var searchValueIsRegex = isRegex(searchValue);
-	// eslint-disable-next-line no-extra-parens
-	if (searchValueIsRegex && $indexOf($slice(searchValue, /** @type {RegExp} */ (searchValue).source.length + 2), 'g') === -1) {
-		throw new $TypeError('use .replace for a non-global regex. NOTE: this may be allowed in the future.');
-
+	var isRegExp = IsRegExp(searchValue);
+	if (isRegExp) {
+		/*
+		 * workaround for older engines that lack RegExp.prototype.flags, or that have a buggy one:
+		 * with no getter to be fooled by, trust the whole chain; with a broken one, trust only own properties
+		 */
+		var regexp = /** @type {RegExp} */ (searchValue); // eslint-disable-line no-extra-parens
+		var readFlags = supportsFlags || (hasFlagsGetter ? $hasOwn(regexp, 'flags') : 'flags' in regexp);
+		var flags = readFlags ? Get(regexp, 'flags') : flagsGetter(regexp);
+		RequireObjectCoercible(flags);
+		if ($indexOf(ToString(flags), 'g') === -1) {
+			throw new $TypeError('use .replace for a non-global regex. NOTE: this may be allowed in the future.');
+		}
 	}
 	if (hasSymbols && Symbol.replace) {
 		if (searchValue != null) {
@@ -45,7 +60,7 @@ module.exports = function replaceAll(searchValue, replaceValue) {
 				return Call(replacer, searchValue, [O, replaceValue]);
 			}
 		}
-	} else if (searchValueIsRegex) {
+	} else if (isRegExp) {
 		return $replace(O, searchValue, replaceValue);
 	}
 
