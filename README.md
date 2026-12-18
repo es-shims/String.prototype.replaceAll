@@ -2,8 +2,6 @@
 
 [![github actions][actions-image]][actions-url]
 [![coverage][codecov-image]][codecov-url]
-[![dependency status][deps-svg]][deps-url]
-[![dev dependency status][dev-deps-svg]][dev-deps-url]
 [![License][license-image]][license-url]
 [![Downloads][downloads-image]][downloads-url]
 
@@ -46,16 +44,12 @@ Simply clone the repo, `npm install`, and run `npm test`
 
 [package-url]: https://npmjs.com/package/string.prototype.replaceall
 [npm-version-svg]: https://versionbadg.es/es-shims/String.prototype.replaceAll.svg
-[deps-svg]: https://david-dm.org/es-shims/String.prototype.replaceAll.svg
-[deps-url]: https://david-dm.org/es-shims/String.prototype.replaceAll
-[dev-deps-svg]: https://david-dm.org/es-shims/String.prototype.replaceAll/dev-status.svg
-[dev-deps-url]: https://david-dm.org/es-shims/String.prototype.replaceAll#info=devDependencies
 [npm-badge-png]: https://nodei.co/npm/string.prototype.replaceall.png?downloads=true&stars=true
 [license-image]: https://img.shields.io/npm/l/string.prototype.replaceall.svg
 [license-url]: LICENSE
 [downloads-image]: https://img.shields.io/npm/dm/string.prototype.replaceall.svg
 [downloads-url]: https://npm-stat.com/charts.html?package=string.prototype.replaceall
-[codecov-image]: https://codecov.io/gh/es-shims/string.prototype.replaceall/branch/main/graphs/badge.svg
-[codecov-url]: https://app.codecov.io/gh/es-shims/string.prototype.replaceall/
-[actions-image]: https://img.shields.io/endpoint?url=https://github-actions-badge-u3jn4tfpocch.runkit.sh/es-shims/string.prototype.replaceall
-[actions-url]: https://github.com/es-shims/string.prototype.replacealstring.prototype.replaceall
+[codecov-image]: https://codecov.io/gh/es-shims/String.prototype.replaceAll/branch/main/graphs/badge.svg
+[codecov-url]: https://app.codecov.io/gh/es-shims/String.prototype.replaceAll/
+[actions-image]: https://img.shields.io/github/check-runs/es-shims/String.prototype.replaceAll/main
+[actions-url]: https://github.com/es-shims/String.prototype.replaceAll/actions
