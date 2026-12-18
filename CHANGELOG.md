@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.1.0](https://github.com/es-shims/String.prototype.replaceAll/compare/v1.0.11...v1.1.0) - 2026-12-17
+
+### Fixed
+
+- [New] use `IsRegExp` and the "flags" property to decide whether a global regex is required [`#14`](https://github.com/es-shims/String.prototype.replaceAll/issues/14)
+
+### Commits
+
+- [New] add types [`45fb426`](https://github.com/es-shims/String.prototype.replaceAll/commit/45fb42627fc309ee8c8921b0ede1e96d62c1c15f)
+- [Dev Deps] update `eslint` [`466bb03`](https://github.com/es-shims/String.prototype.replaceAll/commit/466bb030b28cfbeb7325cb56fb1822e3fb9d4a93)
+- [actions] update workflows [`1cc7def`](https://github.com/es-shims/String.prototype.replaceAll/commit/1cc7defef98aad3ba3020adb17d3bc171e3119f4)
+- [Dev Deps] update `@ljharb/eslint-config`, `auto-changelog`, `eslint`, `evalmd`, `npmignore`, `safe-publish-latest`, `tape` [`2516ac6`](https://github.com/es-shims/String.prototype.replaceAll/commit/2516ac6bf98eba8a6addbc85ebb3ffe4c1c8631d)
+- [readme] update badges [`9f3fe7f`](https://github.com/es-shims/String.prototype.replaceAll/commit/9f3fe7f57508269864a27a0754123784df16ae94)
+- [actions] set least-privilege `cache-mode` [`78ce33a`](https://github.com/es-shims/String.prototype.replaceAll/commit/78ce33ad3177c43f6e166cf0d1776d975d910ca4)
+- [Deps] update `call-bind`, `es-abstract`, `es-object-atoms` [`27a1a80`](https://github.com/es-shims/String.prototype.replaceAll/commit/27a1a80f10db8c83ef59763f679ad150c7ea47c8)
+- [Dev Deps] update `auto-changelog`; remove `encoding` [`0781105`](https://github.com/es-shims/String.prototype.replaceAll/commit/0781105d98d600ee8c37dc41d6c03b7997d1b3f6)
+- [Dev Deps] update `@types/get-intrinsic` [`c220bfc`](https://github.com/es-shims/String.prototype.replaceAll/commit/c220bfce881f51f202a7bc47660d44f7b8ad5dda)
+- [actions] set least-privilege `cache-mode` [`d3176d2`](https://github.com/es-shims/String.prototype.replaceAll/commit/d3176d29abb599449a113da3f2335258920ace96)
+
 ## [v1.0.11](https://github.com/es-shims/String.prototype.replaceAll/compare/v1.0.10...v1.0.11) - 2025-09-11
 
 ### Commits
