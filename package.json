@@ -53,7 +53,7 @@
 		"@types/es-abstract": "^1.24.1",
 		"@types/es6-shim": "^0.31.46",
 		"@types/functions-have-names": "^1.2.2",
-		"@types/get-intrinsic": "^1.2.3",
+		"@types/get-intrinsic": "^1.2.4",
 		"@types/node": "^26.6.12",
 		"@types/regexp.prototype.flags": "^1.5.1",
 		"auto-changelog": "^2.7.0",
